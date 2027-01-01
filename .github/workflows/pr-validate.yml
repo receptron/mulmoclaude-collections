@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           # Need history back to the base commit so the `git diff` below can
           # see what this PR actually touched. `fetch-depth: 0` is the
           # simplest safe choice; the repo is tiny so the extra clone time
@@ -52,6 +53,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 24
